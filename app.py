@@ -148,7 +148,7 @@ def send_message():
 #all the model related files
 svm_model = joblib.load("../svm_genre_classifier.pkl")
 scaler = joblib.load("../scaler.pkl")
-label_encoder = joblib.load("../label_encoder1.pkl")
+label_encoder = joblib.load("../label_encoder.pkl")
 
 # recird the scale and classify it
 @app.route("/record_and_classify", methods=["POST"])
