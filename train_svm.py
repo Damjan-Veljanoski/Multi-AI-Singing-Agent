@@ -10,7 +10,7 @@ from sklearn.metrics import accuracy_score, classification_report, confusion_mat
 import joblib
 
 # Step 1: Load Extracted Features
-df = pd.read_csv("vocal_features.csv")
+df = pd.read_csv("dxv272/vocal_features.csv")
 
 df = df[df['Genre'].isin(["blues", "hiphop", "reggae", "pop"])]
 
@@ -33,20 +33,29 @@ print("\n\U0001F3AF Class distribution before training:")
 class_counts = pd.Series(y).value_counts()
 print(class_counts)
 
-#applying class weight mannualy t achive best possible accuracy
-custom_class_weights = {0: 1.0, 1: 0.4, 2: 1.1, 3: 1.0}
-svm_model = SVC(kernel='rbf', C=9, gamma='scale', probability=True, class_weight=custom_class_weights)
+#applying class weight mannualy to achive best possible accuracy
+custom_class_weights = {0: 1.1, 1: 0.7, 2: 1.1, 3:0.7}
+svm_model = SVC(kernel='rbf', C=4, gamma=0.02
+                , probability=True, class_weight=custom_class_weights)
 
 # normalizing the features
 scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 
 # classig train test split
-X_train, X_test, y_train, y_test = train_test_split(X_scaled, y_encoded, test_size=0.2, random_state=42, stratify=y_encoded)
-print(f"✅ Data ready! Training set: {X_train.shape}, Test set: {X_test.shape}")
+X_train, X_test, y_train, y_test = train_test_split(X_scaled, y_encoded, test_size=0.2, random_state=43, stratify=y_encoded)
+print(f" Training set: {X_train.shape}, Test set: {X_test.shape}")
+dropout_mask = np.random.binomial(1, 0.9, X_train.shape)
+X_train_dropout = X_train * dropout_mask
+
+# Train the model using the masked training data
+svm_model.fit(X_train_dropout, y_train)
 
 svm_model.fit(X_train, y_train)
 
+y_train_pred = svm_model.predict(X_train)
+train_accuracy = accuracy_score(y_train, y_train_pred)
+print(f" Training Accuracy: {train_accuracy:.4f}")
 #  Evaluation of the model
 y_pred = svm_model.predict(X_test)
 accuracy = accuracy_score(y_test, y_pred)
@@ -83,6 +92,6 @@ plt.legend()
 plt.show()
 
 # Saving the label encoders, scalers and the model
-joblib.dump(svm_model, "svm_genre_classifier_balanced.pkl")
+joblib.dump(svm_model, "svm_genre_classifier.pkl")
 joblib.dump(scaler, "scaler.pkl")
-joblib.dump(label_encoder, "label_encoder1.pkl")
+joblib.dump(label_encoder, "label_encoder.pkl")

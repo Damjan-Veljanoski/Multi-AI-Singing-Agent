@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- top part for the title-->
+  <title>Vocal & Genre Classifier</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 p-6">
+
+  <div class="max-w-7xl mx-auto">
+    <div class="bg-white p-6 mb-10 rounded-2xl shadow-xl text-center">
+      <h1 class="text-3xl font-bold text-indigo-600"> Vocal & Genre Classifier</h1>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+
+      <div class="space-y-6">
+        <!-- record  upload section -->
+        <div class="bg-white p-6 rounded-2xl shadow-xl text-center">
+          <h2 class="text-xl font-semibold mb-4">Record or Upload & Classify Vocal Type</h2>
+          <div class="flex justify-center items-center gap-4">
+            <button id="recordButton" class="bg-indigo-600 text-white px-6 py-2 rounded-full hover:bg-indigo-700">Record & Classify</button>
+            <label for="uploadInput" class="cursor-pointer bg-yellow-500 text-white px-6 py-2 rounded-full hover:bg-yellow-600">
+              Upload File & Classify
+            </label>
+          </div>
+          <input type="file" id="uploadInput" accept=".wav,.mp3" class="hidden" />
+          <p id="vocalResult" class="font-semibold mt-4"></p>
+          <p id="uploadResult" class="font-semibold mt-2"></p>
+        </div>
+
+<!-- section for the genre-->
+        <div class="bg-white p-6 rounded-2xl shadow-xl text-center">
+          <h2 class="text-xl font-semibold mb-4"> FInd Suitable Genre</h2>
+          <button id="predictGenre" class="bg-green-600 text-white px-6 py-2 rounded-full hover:bg-green-700">
+            Find out the genre
+          </button>
+          <p id="genreResult" class="font-semibold mt-4"></p>
+        </div>
+<!-- section for the spotify feature-->
+        <div class="bg-white p-6 rounded-2xl shadow-xl text-center">
+          <h2 class="text-xl font-semibold">Search for a Song on Spotify</h2>
+          <input id="songName" type="text" placeholder="Enter song name" class="border px-4 py-2 mt-4 rounded w-full"/>
+          <input id="artistName" type="text" placeholder="Enter artist name (optional)" class="border px-4 py-2 mt-2 rounded w-full"/>
+          <button id="searchSong" class="bg-blue-600 text-white px-6 py-2 mt-4 rounded hover:bg-blue-700">
+             Search
+          </button>
+          <p id="spotifyResult" class="mt-4"></p>
+        </div>
+      </div>
+
+      <!--  chatbot  section -->
+      <div class="bg-white p-6 rounded-2xl shadow-xl h-full flex flex-col">
+        <h2 class="text-xl font-semibold mb-2 text-center">Use the Chatbot to get recommendation</h2>
+        <div id="chatbox" class="border h-96 p-4 overflow-y-auto rounded bg-gray-50 text-sm flex-1"></div>
+        <div class="flex mt-4">
+          <input type="text" id="userInput" placeholder="Type a message..." class="flex-grow border px-4 py-2 rounded-l"/>
+          <button id="sendMessage" class="bg-purple-600 text-white px-4 py-2 rounded-r hover:bg-purple-700">
+            Send
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
