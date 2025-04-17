@@ -1,0 +1,14 @@
+Flask
+python-dotenv
+google-generativeai
+spotipy
+requests
+joblib
+librosa
+scipy
+sounddevice
+noisereduce
+numpy
+pandas
+demucs
+torch

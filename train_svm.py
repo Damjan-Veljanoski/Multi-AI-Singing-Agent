@@ -92,6 +92,6 @@ plt.legend()
 plt.show()
 
 # Saving the label encoders, scalers and the model
-joblib.dump(svm_model, "svm_genre_classifier.pkl")
-joblib.dump(scaler, "scaler.pkl")
-joblib.dump(label_encoder, "label_encoder.pkl")
+joblib.dump(svm_model, "model/svm_genre_classifier.pkl")
+joblib.dump(scaler, "model/scaler.pkl")
+joblib.dump(label_encoder, "model/label_encoder.pkl")
