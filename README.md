@@ -16,7 +16,7 @@ pip install -r requirements.txt
 ```
 ### 3. Use the created `.env` File for API Keys
 
-To run the app successfuly, you need to get api keys for spotify and gemini and plave them in the`.env` file in your root project directory to store your secret API keys and credentials.
+To run the app successfuly, you need to get api keys for spotify and gemini and place them in the`.env` file in your root project directory.
 
 ### 5. How to Get API Keys
 
