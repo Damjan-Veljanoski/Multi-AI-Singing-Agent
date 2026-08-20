@@ -1,4 +1,4 @@
-# 🎤 Vocal-Based Song Recommendation System
+# 🎤 Multi AI Singing Agent
 
 An end-to-end machine learning application that analyzes a user's singing voice to estimate their **vocal type**, predict a **suitable music genre**, and provide personalized **song recommendations**.
 
