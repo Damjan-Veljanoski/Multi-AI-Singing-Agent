@@ -10,7 +10,7 @@ from sklearn.metrics import accuracy_score, classification_report, confusion_mat
 import joblib
 
 # Step 1: Load Extracted Features
-df = pd.read_csv("dxv272/vocal_features.csv")
+df = pd.read_csv("vocal_features.csv")
 
 df = df[df['Genre'].isin(["blues", "hiphop", "reggae", "pop"])]
 
